@@ -24,7 +24,7 @@ pipeline
             steps
             {
                 echo "Running test file"
-                sh 'pytest test_app.py'
+                sh 'python3 -m pytest test_app.py'
             }
         }
         stage("Build")
