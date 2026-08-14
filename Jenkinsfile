@@ -16,7 +16,7 @@ pipeline
             steps
             {
                 echo "Install requirements.txt file"
-                sh 'pip install -r requirements.txt'
+                sh 'python3 -m pip install -r requirements.txt'
             }
         }
         stage("Run Tests")
