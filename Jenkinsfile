@@ -1,0 +1,39 @@
+pipeline
+{
+    agent any
+    stages
+    {
+        stage("Checkout Code")
+        {
+            steps
+            {
+                echo "Checking out code from GitHub"
+                checkout scm
+            }
+        }
+        stage("Install Dependencies")
+        {
+            steps
+            {
+                echo "Install requirements.txt file"
+                sh 'pip install -r requirements.txt'
+            }
+        }
+        stage("Run Tests")
+        {
+            steps
+            {
+                echo "Running test file"
+                sh 'pytest test_app.py'
+            }
+        }
+        stage("Build")
+        {
+            steps
+            {
+                echo "Building the application"
+                sh 'python app.py'
+            }
+        }
+    }
+}
